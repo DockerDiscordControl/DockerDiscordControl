@@ -49,6 +49,10 @@ DEFAULTS = {
     # CSRF tokens live as long as the session instead of Flask-WTF's 1h default, otherwise
     # saving from a config page left open for over an hour fails with "CSRF token expired".
     "WTF_CSRF_TIME_LIMIT": None,
+    # The Containers page sends about twenty fields per container (panel.js sends every
+    # named field), so Flask's default of 1000 parts refused hosts with ~50 containers
+    # with a 413 before the view or the log saw it (GitHub issue #18). 20000 fits ~900.
+    "MAX_FORM_PARTS": 20000,
     "JSON_AS_ASCII": False,
     "DOCKER_SOCKET": "/var/run/docker.sock",
     "LOG_LEVEL": "INFO",

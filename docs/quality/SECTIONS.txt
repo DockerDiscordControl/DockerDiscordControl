@@ -369,13 +369,13 @@ app/web/app_factory.py:1-68
 app/web/background.py:1-92
 app/web/blueprints.py:1-41
 
-## Section 35  (1873 lines, 14 pieces)
+## Section 35  (1877 lines, 14 pieces)
 # utils/config_cache.py left for section 38 on 2026-09-24: /health stopped
 # describing the installation to unauthenticated callers, app/web/routes.py
 # went 204 -> 232 lines, and this section reached 2,013 of the 2,000 a section
 # may hold. 38 is the emptiest one and the caching sits fine beside the
 # security pieces there.
-app/web/config.py:1-170
+app/web/config.py:1-174
 app/web/csrf.py:1-130
 app/web/diagnostics.py:1-30
 app/web/extensions.py:1-84
