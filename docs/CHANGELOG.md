@@ -4,6 +4,16 @@ All notable changes to DockerDiscordControl will be documented in this file.
 
 ---
 
+## v3.1.4 - 2026-12-11
+
+### 🐛 Saving the Containers page on larger hosts
+
+- **The Containers page saves again on hosts with about 50 containers or more**
+  ([#18](https://github.com/DockerDiscordControl/DockerDiscordControl/issues/18)). Saving answered
+  "HTTP error 413" and left nothing in the log: the page sends about twenty fields per container,
+  and Flask 3.1 refuses a form of more than 1000 fields before DDC sees it. The limit is now
+  20,000 fields, room for about 900 containers.
+
 ## v3.1.3 - 2026-11-04
 
 ### 🔒 sqlite 3.54
