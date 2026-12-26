@@ -51,14 +51,15 @@ async def _request_for(server_config: Dict[str, Any]):
     """The query for this container, chosen as the status cycle chooses it, or None."""
     from app.utils.web_helpers import _get_advanced_setting
     from services.infrastructure.game_query_service import (
-        DEFAULT_QUERY_TIMEOUT_SECONDS, TOKEN_PROTOCOLS, GameQueryRequest, get_game_query_service)
+        DEFAULT_QUERY_TIMEOUT_SECONDS, TOKEN_PROTOCOLS, GameQueryRequest, get_game_query_service,
+        judged_by_the_probe, lacks_its_token)
     from services.infrastructure.game_query_support_service import get_game_query_support_service
     name = server_config.get('docker_name')
-    if not name or not server_config.get('query_enabled') \
+    if not name or not server_config.get('query_enabled') or lacks_its_token(server_config) \
             or not _get_advanced_setting('DDC_ENABLE_OPENGSQ', True, bool):
         return None
     support = get_game_query_support_service()
-    if support.is_supported(name) is False:
+    if judged_by_the_probe(server_config) and support.is_supported(name) is False:
         return None  # found unreachable; the status cycle skips it too, so there is no count either
     proto = server_config.get('query_protocol', 'source')
     if proto not in TOKEN_PROTOCOLS:
@@ -157,9 +158,10 @@ async def player_list(server_config: Dict[str, Any]):
     # unreachable, and the display stayed silent about it. It says so now,
     # at once: asking again would only cost the whole budget.
     try:
+        from services.infrastructure.game_query_service import judged_by_the_probe
         from services.infrastructure.game_query_support_service import get_game_query_support_service
         name = server_config.get('docker_name')
-        if get_game_query_support_service().is_supported(name) is False:
+        if judged_by_the_probe(server_config) and get_game_query_support_service().is_supported(name) is False:
             return PlayerList(success=False, error_type='not_answering') if _is_running(name) else None
     except (ImportError, RuntimeError, AttributeError) as e:
         logger.debug(f"Support verdict for {server_config.get('docker_name')} not readable: {e}")

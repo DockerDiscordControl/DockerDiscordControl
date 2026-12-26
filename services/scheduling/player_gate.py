@@ -217,8 +217,11 @@ def setup_problem(docker_name: str) -> Optional[str]:
     if not server.get("query_enabled"):
         return "the player count is not switched on for this container (Players column)"
     try:
+        from services.infrastructure.game_query_service import judged_by_the_probe, lacks_its_token
+        if lacks_its_token(server):
+            return "no access token is entered for its player count (Players column)"
         from services.infrastructure.game_query_support_service import get_game_query_support_service
-        if get_game_query_support_service().is_supported(docker_name) is False:
+        if judged_by_the_probe(server) and get_game_query_support_service().is_supported(docker_name) is False:
             return "the game server does not answer the player query"
     except (ImportError, RuntimeError, AttributeError):
         pass

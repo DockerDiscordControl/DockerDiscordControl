@@ -29,7 +29,7 @@ import asyncio
 import re
 import time
 from dataclasses import dataclass, field
-from typing import Awaitable, Callable, Dict, List, Optional, Tuple
+from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple
 
 from utils.logging_utils import get_module_logger
 
@@ -62,6 +62,23 @@ SUPPORTED_PROTOCOLS = ('source', 'minecraft', 'satisfactory', 'palworld')
 # Protocols whose live player count requires a per-server credential (token / password)
 # and therefore CANNOT be auto-detected - the user must pick the protocol and enter it.
 TOKEN_PROTOCOLS = ('satisfactory', 'palworld')
+
+
+def judged_by_the_probe(server_config: Optional[Dict[str, Any]]) -> bool:
+    """Whether the support probe's verdict speaks for this container's game server.
+
+    The probe (detect_support) tries only the protocols that need no credential, so a
+    server asked with a TOKEN_PROTOCOLS protocol never answers it: its verdict is
+    "silent" whatever the server's state (found 2026-12-26: a healthy Satisfactory
+    showed ⚠️ and was never asked). Such a server is asked with its token instead.
+    """
+    return (server_config or {}).get('query_protocol', 'source') not in TOKEN_PROTOCOLS
+
+
+def lacks_its_token(server_config: Optional[Dict[str, Any]]) -> bool:
+    """A token protocol with no token entered: nothing can be asked - which is not silence."""
+    cfg = server_config or {}
+    return cfg.get('query_protocol', 'source') in TOKEN_PROTOCOLS and not cfg.get('query_token')
 
 
 @dataclass(frozen=True)

@@ -430,7 +430,7 @@ class StatusHandlersMixin:
 
             from services.infrastructure.game_query_service import (
                 get_game_query_service, GameQueryRequest, DEFAULT_QUERY_TIMEOUT_SECONDS,
-                TOKEN_PROTOCOLS)
+                TOKEN_PROTOCOLS, judged_by_the_probe, lacks_its_token)
             svc = get_game_query_service()
 
             targets = []
@@ -438,8 +438,8 @@ class StatusHandlersMixin:
                 if not (isinstance(result, ContainerStatusResult) and result.success and result.is_running):
                     continue
                 cfg = servers_by_docker_name.get(docker_name) or {}
-                if not cfg.get('query_enabled'):
-                    continue
+                if not cfg.get('query_enabled') or lacks_its_token(cfg):
+                    continue  # no token, no question - and no ⚠️ either
                 # Effective protocol: for auto-probeable protocols (source/minecraft) trust the
                 # one that actually answered during support detection, so a Minecraft server is
                 # queried as minecraft without the user setting anything. Token protocols
@@ -454,8 +454,9 @@ class StatusHandlersMixin:
                     # status cycle). Nothing is lost if it comes back: a non-final verdict keeps
                     # being re-probed by _run_support_probes on its own schedule, and a final one
                     # is re-checked through the manual "test now" button. An unknown container
-                    # yields None here and is queried normally.
-                    if support.is_supported(docker_name) is False:
+                    # yields None here and is queried normally. A token server's verdict
+                    # says nothing (judged_by_the_probe): it is asked with its token.
+                    if judged_by_the_probe(cfg) and support.is_supported(docker_name) is False:
                         result.game_silent = True  # not asked again - and said: ⚠️ instead of 🟢
                         continue
                     if proto not in TOKEN_PROTOCOLS:

@@ -107,7 +107,9 @@ class TestUnreachableServersAreSkipped:
         svc.get_bulk_game_queries.assert_not_awaited()
 
     async def test_token_protocols_are_skipped_too(self):
-        """A dead Satisfactory server costs the same timeout as a dead Source one."""
+        """A Satisfactory server without its token is not asked. Since 2026-12-26 the probe's
+        verdict no longer decides this for token protocols (it cannot ask them), the missing
+        token does: tests/spec/test_a_token_server_is_not_judged_by_the_probe.py."""
         results = {"sat": _running("sat")}
         svc = _query_service()
         await _enrich(results, _cfg("sat", protocol="satisfactory"), svc,

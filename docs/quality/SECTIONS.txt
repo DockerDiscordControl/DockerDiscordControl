@@ -67,15 +67,15 @@ cogs/enhanced_info_modal_simple.py:1-704
 # check's guard for empty channels put section 06 at 2,007.
 cogs/donation_ui.py:1-744
 
-## Section 08  (1154 lines, 1 piece)
-cogs/status_handlers.py:1-1154
+## Section 08  (1155 lines, 1 piece)
+cogs/status_handlers.py:1-1155
 
-## Section 09  (1629 lines, 3 pieces)
+## Section 09  (1631 lines, 3 pieces)
 # v3.1.0, 2026-09-28: every container has an info display; who plays on a
 # game server and Docker's facts come from info_extras.py, read with the display
 # it fills; player_joins.py announces who joins, from the same player list.
 cogs/status_info_integration.py:1-1135
-cogs/info_extras.py:1-326
+cogs/info_extras.py:1-328
 cogs/player_joins.py:1-168
 
 ## Section 10  (1814 lines, 7 pieces)
@@ -189,10 +189,10 @@ services/infrastructure/docker_connectivity_service.py:1-269
 services/infrastructure/dynamic_cooldown_manager.py:1-191
 services/infrastructure/event_manager.py:1-119
 
-## Section 19b  (931 lines, 2 pieces)
+## Section 19b  (948 lines, 2 pieces)
 # Split off Section 19 on 2026-09-23: container_status_service.py grew past the
 # 2000-line section limit with the cache-lifetime fix.
-services/infrastructure/game_query_service.py:1-740
+services/infrastructure/game_query_service.py:1-757
 services/infrastructure/container_facts_service.py:1-191
 
 ## Section 20  (1788 lines, 5 pieces)
@@ -517,10 +517,10 @@ services/automation/alert_webhook.py:1-104
 # of section 28; the coverage ledger keeps its s28 labels.
 services/translation/translation_service.py:1-835
 
-## Section 49  (1218 lines, 3 pieces)
+## Section 49  (1221 lines, 3 pieces)
 # v3.1.0, 2026-09-28: restart or stop only when nobody plays, and the warning
 # before - the core, the scheduler that calls it and its Discord dropdowns,
 # read together.
 services/scheduling/scheduler_service.py:1-726
-services/scheduling/player_gate.py:1-353
+services/scheduling/player_gate.py:1-356
 cogs/task_player_options.py:1-139
