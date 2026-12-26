@@ -4,6 +4,25 @@ All notable changes to DockerDiscordControl will be documented in this file.
 
 ---
 
+## v3.1.5 - 2026-12-26
+
+### 🐛 Player counts and the ⚠️ warning
+
+- **A Satisfactory or Palworld server is no longer shown as "Game not answering".** These games
+  are read with an access token. DDC's automatic check tries only the queries that need none, so
+  it found every such server silent, showed ⚠️ and never asked it, even with a token entered.
+  Now a server with its token entered is asked with it, and one without a token simply shows no
+  player count, without a warning.
+- **A game server in a restart loop gets no final verdict mid-loop.** A container that crashed
+  and was restarted every few seconds looked "running" to almost every status check, so the
+  15-minute check for player counts ran on through the loop and could end in "not answering"
+  or "unsupported" for good. A restart now starts that check over.
+
+### 🔒 Image
+
+- **sqlite comes from Alpine 3.24 again** (3.54.1-r1, with the fix for CVE-2026-119586). The
+  workaround through Alpine edge from v3.1.3 is gone. expat is now 2.11.0.
+
 ## v3.1.4 - 2026-12-11
 
 ### 🐛 Saving the Containers page on larger hosts
