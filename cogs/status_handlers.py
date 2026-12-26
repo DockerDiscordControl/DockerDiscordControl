@@ -134,6 +134,28 @@ def _watch_fields(info: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def restarted_since(seen: Dict[str, int], status_results: Dict[str, Any]) -> List[str]:
+    """Names whose Docker RestartCount changed since the last call; updates `seen`.
+
+    For the query-support prober: a container that restarted was offline in between,
+    even if no status pass saw it so. A crash loop is down for seconds at a time and
+    the loop almost never catches it there, so the 15-min probe window ran on through
+    the loop and a crashing server got a FINAL verdict mid-loop (found 2026-12-26:
+    Icarus and V-Rising after the Wine 11 images). RestartCount rises on every
+    restart by the policy and drops to 0 on a manual start - any change counts.
+    A container seen for the first time, or without a count, is not reported.
+    """
+    restarted = []
+    for name, r in status_results.items():
+        count = getattr(r, 'restart_count', None)
+        if not isinstance(count, int) or isinstance(count, bool):
+            continue
+        if seen.get(name, count) != count:
+            restarted.append(name)
+        seen[name] = count
+    return restarted
+
+
 class StatusHandlersMixin:
     """
     Mixin class containing status handler functionality for DockerControlCog.
@@ -502,6 +524,10 @@ class StatusHandlersMixin:
             offline = [n for n in status_results.keys() if n not in online_set]
             if not online and not offline:
                 return
+            # Restarted since the last pass = was offline in between (see restarted_since).
+            # Compared after the single-flight check, so a skipped pass swallows no restart.
+            seen = self.__dict__.setdefault('_support_restart_counts', {})
+            offline += [n for n in restarted_since(seen, status_results) if n in online_set]
             self._support_probe_task = asyncio.create_task(
                 self._run_support_probes(online, offline, dict(servers_by_docker_name)))
         except RuntimeError:
@@ -522,7 +548,8 @@ class StatusHandlersMixin:
             # what to probe or recording, so the bot never reverts them.
             support.reload()
 
-            # Offline containers get a fresh 15-min window on their next boot.
+            # Offline containers, and those that restarted since the last pass, get a
+            # fresh 15-min window.
             for name in offline_names:
                 support.note_offline(name)
 
