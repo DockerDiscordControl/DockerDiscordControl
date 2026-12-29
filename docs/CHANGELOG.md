@@ -4,6 +4,16 @@ All notable changes to DockerDiscordControl will be documented in this file.
 
 ---
 
+## v3.1.6 - 2026-12-29
+
+### 🐛 The ⚠️ warning
+
+- **A running game server that never answered its player query is shown 🟢 again, not ⚠️.**
+  Some servers do not answer player queries by choice, for example V Rising with
+  `"ListOnSteam": false`. That is a setting, not a fault, but DDC showed ⚠️ "Game not answering"
+  for such a running container. Now the ⚠️ means "this server answered before and has stopped",
+  which is the case of a hung game. A server that never answered shows 🟢 without a player count.
+
 ## v3.1.5 - 2026-12-26
 
 ### 🐛 Player counts and the ⚠️ warning
