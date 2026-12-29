@@ -215,6 +215,18 @@ class GameQuerySupportService:
         entry = self._state.get(name)
         return bool(entry and entry.get('final'))
 
+    def fell_silent(self, name: str) -> bool:
+        """Whether a game server that once answered has stopped answering.
+
+        Only such a server earns the ⚠️ "Game not answering": one that never answered
+        (A2S switched off, e.g. V Rising's ListOnSteam false) is a setting, not a fault,
+        and is shown like any running container without a player count. The 'demoted'
+        flag is set when a confirmed server fails its live queries and survives into
+        the final negative verdict (note_query_failure, record_result, note_offline).
+        """
+        entry = self._state.get(name)
+        return bool(entry and entry.get('demoted') and not entry.get('supported'))
+
     def get_protocol(self, name: str) -> Optional[str]:
         """The protocol that actually answered during detection (source/minecraft), or None."""
         entry = self._state.get(name)

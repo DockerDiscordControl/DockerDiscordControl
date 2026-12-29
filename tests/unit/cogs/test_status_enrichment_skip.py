@@ -61,10 +61,12 @@ def _query_service(players=3):
     return svc
 
 
-def _support(verdicts):
-    """verdicts: {name: True | False | None} as returned by is_supported()."""
+def _support(verdicts, fell_silent=()):
+    """verdicts: {name: True | False | None} as returned by is_supported();
+    fell_silent: the names that answered once and then stopped."""
     support = MagicMock()
     support.is_supported.side_effect = lambda name: verdicts.get(name)
+    support.fell_silent.side_effect = lambda name: name in fell_silent
     support.get_protocol.return_value = None
     return support
 

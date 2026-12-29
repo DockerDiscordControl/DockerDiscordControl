@@ -8,7 +8,8 @@ ran on, kept alive by a `tail -f`. For twelve days every overview showed it
 status loop skipped it every cycle - without telling anybody.
 
 Now the loop marks such a container where it skips it (game_silent: running,
-player count switched on, the game server marked as not answering), and every
+player count switched on, the game server answered once and fell silent - see
+test_a_server_that_never_answered_stays_green for the other kind), and every
 panel draws it ⚠️ instead of 🟢 - the admin overview, the server overview and
 the container's status message, which also says "Game not answering". The
 header still counts it as online: the container does run.
@@ -35,7 +36,7 @@ from tests.unit.cogs.test_status_enrichment_skip import _cfg, _enrich, _query_se
 async def test_the_status_loop_marks_a_silent_game_server():
     results = {"enshrouded": _running("enshrouded"), "valheim": _running("valheim"), "icarus": _running("icarus")}
     await _enrich(results, _cfg("enshrouded", "valheim", "icarus"), _query_service(),
-                  _support({"enshrouded": False, "valheim": True, "icarus": None}))
+                  _support({"enshrouded": False, "valheim": True, "icarus": None}, fell_silent={"enshrouded"}))
     assert results["enshrouded"].game_silent is True
     assert results["valheim"].game_silent is False and results["valheim"].players_online == 3
     assert results["icarus"].game_silent is False, "an unknown verdict is not silence"

@@ -44,6 +44,7 @@ STEAM = {"docker_name": "V-Rising", "query_enabled": True, "query_protocol": "so
 def _probe_found_silent():
     """The verdict the probe leaves for every server it cannot ask."""
     return SimpleNamespace(is_supported=lambda name: False, get_protocol=lambda name: None,
+                           fell_silent=lambda name: True,
                            note_query_success=lambda name: None,
                            note_query_failure=lambda name: None)
 
@@ -77,7 +78,7 @@ def test_the_status_loop_asks_a_token_server_the_probe_found_silent():
     assert asked == ["Satisfactory"], f"asked: {asked}"
     assert results["Satisfactory"].game_silent is False
     assert results["Satisfactory"].players_online == 2
-    assert results["V-Rising"].game_silent is True, "a silent Steam server must keep its ⚠️"
+    assert results["V-Rising"].game_silent is True, "a Steam server that fell silent must keep its ⚠️"
 
 
 def test_without_its_token_it_is_neither_asked_nor_called_silent():

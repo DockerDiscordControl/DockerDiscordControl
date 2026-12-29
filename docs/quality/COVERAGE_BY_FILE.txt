@@ -131,7 +131,7 @@ cogs/overview_embeds.py	629	v3rev2:1-964
 cogs/player_joins.py	168	new 2026-09-28 (v3.1.0 join announcements), written with its tests
 cogs/slash_commands.py	852	NONE
 cogs/stack_restart.py	333	v3rev:1-196
-cogs/status_handlers.py	1155	passE:E15,E16:80-200,560-700 v3rev2:1-1400
+cogs/status_handlers.py	1157	passE:E15,E16:80-200,560-700 v3rev2:1-1400
 cogs/status_info_integration.py	1135	passE:buttons+loops+bothscans:32-76,159-225,291-560,1028-1089,2030-2203 v3rev2:1-1261
 cogs/task_ui.py	1287	NONE
 cogs/task_player_options.py	139	new 2026-09-28 (v3.1.0 player options), written with its tests
@@ -212,7 +212,7 @@ services/infrastructure/docker_connectivity_service.py	269	pass1:s19:1-239
 services/infrastructure/dynamic_cooldown_manager.py	191	pass1:s19:1-179  [12 of 191 lines never in a package]
 services/infrastructure/event_manager.py	119	pass1:s19:1-118
 services/infrastructure/game_query_service.py	757	pass1:s19:1-525  [28 of 553 lines never in a package; PlayerList, a2s_version and get_player_list new 2026-09-28 (v3.1.0), written with their tests]
-services/infrastructure/game_query_support_service.py	413	pass1:s20:1-282  [59 of 341 lines never in a package]
+services/infrastructure/game_query_support_service.py	425	pass1:s20:1-282  [59 of 341 lines never in a package]
 services/infrastructure/spam_protection_service.py	628	pass1:s20:1-504  [49 of 553 lines never in a package]
 services/infrastructure/update_notifier.py	328	pass1:s20:1-213  [22 of 235 lines never in a package]
 services/mech/__init__.py	30	pass1:s20:1-30

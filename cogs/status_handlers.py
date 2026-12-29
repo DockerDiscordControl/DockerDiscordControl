@@ -457,7 +457,9 @@ class StatusHandlersMixin:
                     # yields None here and is queried normally. A token server's verdict
                     # says nothing (judged_by_the_probe): it is asked with its token.
                     if judged_by_the_probe(cfg) and support.is_supported(docker_name) is False:
-                        result.game_silent = True  # not asked again - and said: ⚠️ instead of 🟢
+                        # Not asked again. ⚠️ only if it answered once and fell silent; one
+                        # that never answered is a setting (no A2S), shown 🟢 without a count.
+                        result.game_silent = support.fell_silent(docker_name) is True
                         continue
                     if proto not in TOKEN_PROTOCOLS:
                         detected = support.get_protocol(docker_name)

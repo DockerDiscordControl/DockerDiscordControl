@@ -67,8 +67,8 @@ cogs/enhanced_info_modal_simple.py:1-704
 # check's guard for empty channels put section 06 at 2,007.
 cogs/donation_ui.py:1-744
 
-## Section 08  (1155 lines, 1 piece)
-cogs/status_handlers.py:1-1155
+## Section 08  (1157 lines, 1 piece)
+cogs/status_handlers.py:1-1157
 
 ## Section 09  (1631 lines, 3 pieces)
 # v3.1.0, 2026-09-28: every container has an info display; who plays on a
@@ -195,8 +195,8 @@ services/infrastructure/event_manager.py:1-119
 services/infrastructure/game_query_service.py:1-757
 services/infrastructure/container_facts_service.py:1-191
 
-## Section 20  (1788 lines, 5 pieces)
-services/infrastructure/game_query_support_service.py:1-413
+## Section 20  (1800 lines, 5 pieces)
+services/infrastructure/game_query_support_service.py:1-425
 services/infrastructure/spam_protection_service.py:1-628
 services/infrastructure/update_notifier.py:1-328
 services/mech/__init__.py:1-30
